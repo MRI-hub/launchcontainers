@@ -7,7 +7,7 @@
 # ---------------------------------------------------------------------------
 script_dir=$(dirname "$(realpath "$0")")
 
-tbPath=/export/home/tlei/tlei/toolboxes
+tbPath=${tbPath:-/export/home/tlei/tlei/toolboxes}   # override: tbPath=<your toolboxes> bash $0 ...
 force=true
 
 # ---------------------------------------------------------------------------

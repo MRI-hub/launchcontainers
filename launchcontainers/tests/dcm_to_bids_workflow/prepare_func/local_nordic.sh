@@ -4,7 +4,7 @@
 # Configuration
 # ---------------------------------------------------------------------------
 script_dir=$(dirname "$(realpath "$0")")
-TB_PATH="/export/home/tlei/tlei/toolboxes"
+TB_PATH="${TB_PATH:-/export/home/tlei/tlei/toolboxes}"   # override: TB_PATH=<your toolboxes> bash $0 ...
 
 # nordic parameters (must match your MATLAB signature)
 # NUMBER_OF_ECHOS: 1 for SE, N for ME (detected per-run from acq-ME in filename)

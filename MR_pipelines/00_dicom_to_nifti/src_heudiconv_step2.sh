@@ -35,6 +35,7 @@ cmd="singularity run --cleanenv --no-home --containall \
 	    	-f ${heuristicfile} \
 	    	-c dcm2niix \
 	    	-b \
+			${minmeta_flag} \
         	--grouping all "
 			# try the no sesion
 			#--ses ${ses} \

@@ -1,6 +1,30 @@
 Changelog
 =========
 
+Unreleased (branch ``tempread``)
+--------------------------------
+
+- **BIDS organisation of the tempread study** (``MR_pipelines/00_organize_bids/``):
+  ``organize_bids.sh`` and its steps put the stimulus-PC logs and raw files into BIDS
+  ``sourcedata`` (``bids_logs_to_sourcedata.py``, ``bids_raw_to_sourcedata.py``), write the
+  BfLoc ``events.tsv`` from the logs (``04_fMRI_first-level/prepare_glm/tempread_logs_to_events_tsv.m``,
+  with class stubs to read ``votclocSession.mat`` without the stimulus code), the reading-battery
+  ``*_beh.tsv`` (``bids_battery.py``), eye tracking (``bids_eyetrack.py``), sidecars and
+  ``participants.tsv`` (``bids_sidecars.py``) and field-map ``IntendedFor`` (``bids_fmap_intendedfor.py``).
+  Written by Siwen Wang for the tempread pilots, 2026-11; used, not tested here.
+
+- **heudiconv**: ``heuristic_all_tempread.py``; ``prepare/link_keepdate_dcm.sh``;
+  ``src_heudiconv_step2.sh`` passes ``${minmeta_flag}`` (unset = as before; ``--minmeta`` keeps the
+  JSON sidecars small).
+
+- **VOTCLOC re-runs** (Siwen Wang): ``local_heudiconv_votcloc.sh``, ``local_run_presurfer_votcloc.sh``,
+  ``local_nordic_votcloc.sh``, ``local_nordic_dwi_votcloc.sh`` (``SRC_DIR`` and ``DONORDIC``
+  overridable), ``03_fmriprep/launch_fmriprep_votcloc_missing.sh``, ``merge_fmriprep_missing.sh`` and
+  ``03_fmriprep/fmapreg_fix/`` (field-map registration fix and its QC).
+
+- **NORDIC and PreSurfer launchers**: the toolbox folder can be set from the environment
+  (``TB_PATH``, ``tbPath``); the default is unchanged.
+
 0.4.8
 -----
 
